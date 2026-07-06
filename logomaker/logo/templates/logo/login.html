@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 100px auto; padding: 0 20px; background: #f5f5f5; }
+    h1 { color: #333; text-align: center; }
+    form { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    label { display: block; margin-top: 15px; font-weight: bold; color: #555; }
+    input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 20px; width: 100%; padding: 12px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #4338ca; }
+    .error { color: red; font-size: 13px; margin-top: 5px; }
+    p { text-align: center; margin-top: 15px; }
+    a { color: #4f46e5; }
+  </style>
+</head>
+<body>
+  <h1>🎨 Logo Generator</h1>
+  <form method="POST">
+    <h2 style="text-align:center; color:#333;">Login</h2>
+    {{ form.as_p }}
+    <button type="submit">Login</button>
+  </form>
+  <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+</body>
+</html>

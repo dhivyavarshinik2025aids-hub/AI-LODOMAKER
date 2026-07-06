@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compare Logos</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; background: #f5f5f5; }
+    h1 { color: #333; }
+    form { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    label { display: block; margin-top: 15px; font-weight: bold; color: #555; }
+    input[type="file"] { margin-top: 8px; }
+    button { margin-top: 25px; width: 100%; padding: 12px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #4338ca; }
+    .result { margin-top: 30px; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; }
+    .score { font-size: 48px; font-weight: bold; color: #4f46e5; }
+    .status { font-size: 22px; margin-top: 10px; color: #333; }
+    nav { margin-bottom: 20px; }
+    nav a { margin-right: 15px; color: #4f46e5; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'index' %}">Generate Logo</a>
+    <a href="{% url 'compare_logos' %}">Compare Logos</a>
+    <a href="{% url 'logout' %}" style="float:right; color:#e53e3e;">Logout</a>
+  </nav>
+
+  <h1>🔍 Compare Logos</h1>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Upload Logo 1</label>
+    <input type="file" name="logo1" accept="image/*" required>
+
+    <label>Upload Logo 2</label>
+    <input type="file" name="logo2" accept="image/*" required>
+
+    <button type="submit">Compare</button>
+  </form>
+
+  {% if similarity is not None %}
+  <div class="result">
+    <div class="score">{{ similarity }}%</div>
+    <div class="status">{{ status }}</div>
+    <p style="color:#888; margin-top:10px;">
+      {% if similarity > 80 %}
+        These logos look very alike. Consider redesigning one.
+      {% elif similarity >= 50 %}
+        These logos share some similarities.
+      {% else %}
+        Great! These logos are visually distinct.
+      {% endif %}
+    </p>
+  </div>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,7 @@
+django>=4.2
+openai>=1.0
+opencv-python
+scikit-image
+numpy
+pillow
+python-dotenv
